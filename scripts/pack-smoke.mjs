@@ -41,15 +41,38 @@ import { exitOnSignals } from './isolatedServerEnv.mjs'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 
+const PACKAGE_NAME = JSON.parse(
+  readFileSync(path.join(ROOT, 'package.json'), 'utf8')
+).name
+
 // ── Canonical Claude hook event list ──────────────────────────────────────────
 // hooks-config.json is the hand-wiring SSoT; parity tests ensure CLI setup matches it.
-const HOOK_EVENTS = Object.keys(JSON.parse(readFileSync(
-  path.join(ROOT, 'public', 'hooks', 'hooks-config.json'), 'utf8',
-)).hooks)
-const GEMINI_EVENTS = ['BeforeAgent', 'BeforeTool', 'AfterTool', 'AfterAgent', 'Notification', 'SessionEnd']
-const CODEX_HOOK_EVENTS = [
-  'UserPromptSubmit', 'PreToolUse', 'PermissionRequest', 'PostToolUse', 'Stop', 'SessionEnd',
-]
+//const HOOK_EVENTS = Object.keys(JSON.parse(readFileSync(
+//  path.join(ROOT, 'public', 'hooks', 'hooks-config.json'), 'utf8',
+//)).hooks)
+//const GEMINI_EVENTS = ['BeforeAgent', 'BeforeTool', 'AfterTool', 'AfterAgent', 'Notification', 'SessionEnd']
+//const CODEX_HOOK_EVENTS = [
+//  'UserPromptSubmit', 'PreToolUse', 'PermissionRequest', 'PostToolUse', 'Stop', 'SessionEnd',
+//]
+  const installedPackageRoot = path.join(
+  tmpDir,
+  'node_modules',
+  PACKAGE_NAME
+)
+
+const cliPath = path.join(installedPackageRoot, 'bin', 'cli.js')
+const hookSrcPath = path.join(
+  installedPackageRoot,
+  'public', 'hooks', 'office-status-hook.js'
+)
+const codexHookSrcPath = path.join(
+  installedPackageRoot,
+  'public', 'hooks', 'office-status-codex-hook.js'
+)
+const codexHelperSrcPath = path.join(
+  installedPackageRoot,
+  'public', 'hooks', 'office-status-codex.js'
+)
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
