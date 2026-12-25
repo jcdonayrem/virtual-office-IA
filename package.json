@@ -1,10 +1,10 @@
 {
-  "name": "agent-virtual-office",
+  "name": "virtual-office-ia",
   "version": "2.0.0",
-  "description": "Pixel-art virtual office that visualizes your AI coding agents in real time — Claude Code, Codex, Gemini CLI, or any tool that can POST status. Pure SVG, zero backend, runs locally.",
+  "description": "Local-first business AI agent office with a visual workspace, Hugging Face inference and Supabase persistence.",
   "main": "bin/cli.js",
   "bin": {
-    "agent-virtual-office": "./bin/cli.js"
+    "virtual-office-ia": "./bin/cli.js"
   },
   "scripts": {
     "dev": "vite",
@@ -42,15 +42,15 @@
     "svg",
     "react"
   ],
-  "author": "KbWen",
+  "author": "Juan Carlos Donayre Mayorga",
   "license": "MIT",
   "engines": {
     "node": ">=22"
   },
-  "homepage": "https://github.com/KbWen/agent-virtual-office#readme",
+  "homepage": "https://github.com/jcdonayrem/virtual-office-IA#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/KbWen/agent-virtual-office.git"
+    "url": "https://github.com/jcdonayrem/virtual-office-IA.git"
   },
   "type": "commonjs",
   "files": [
@@ -63,7 +63,13 @@
     "package.json",
     "Dockerfile",
     "docker-compose.yml",
-    "docs/deployment/"
+    "docs/deployment/",
+    "backend/",
+    "config/",
+    "shared/",
+    "supabase/",
+    "docs/implementation/",
+    ".env.example"
   ],
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
