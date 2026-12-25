@@ -59,7 +59,6 @@ const PACKAGE_NAME = JSON.parse(
   'node_modules',
   PACKAGE_NAME
 )
-
 const cliPath = path.join(installedPackageRoot, 'bin', 'cli.js')
 const hookSrcPath = path.join(
   installedPackageRoot,
