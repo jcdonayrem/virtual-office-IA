@@ -380,9 +380,9 @@ function exactClaudeCommand(command, hookDest) {
 function claudeHookIdentity(contents) {
   const source = (Buffer.isBuffer(contents) ? contents.toString('utf8') : String(contents)).replace(/\r\n/g, '\n')
   const hasHeader = source.startsWith('#!/usr/bin/env node\n/**\n * Agent Virtual Office — Claude Code Hook')
-  const hasId = /(?:const|var|let) HOOK_ID\s*=\s*['"]agent-virtual-office\/claude-hook['"]/.test(source)
+  const hasId = /(?:const|var|let) HOOK_ID\s*=\s*['"]virtual-office-ia\/claude-hook['"]/.test(source)
   const version = source.match(/(?:const|var|let) HOOK_VERSION\s*=\s*['"]([0-9]+\.[0-9]+\.[0-9]+)['"]/)?.[1]
-  return hasHeader && hasId && version ? { id: 'agent-virtual-office/claude-hook', version } : null
+  return hasHeader && hasId && version ? { id: 'virtual-office-ia/claude-hook', version } : null
 }
 
 function claudeLegacyHookIdentity(contents) {
