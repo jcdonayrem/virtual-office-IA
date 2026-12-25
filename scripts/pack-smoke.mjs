@@ -199,10 +199,10 @@ try {
     fail('npm-install', `npm install <tarball> failed: ${e.message}`)
   }
 
-  const cliPath = path.join(tmpDir, 'node_modules', 'agent-virtual-office', 'bin', 'cli.js')
-  const hookSrcPath = path.join(tmpDir, 'node_modules', 'agent-virtual-office', 'public', 'hooks', 'office-status-hook.js')
-  const codexHookSrcPath = path.join(tmpDir, 'node_modules', 'agent-virtual-office', 'public', 'hooks', 'office-status-codex-hook.js')
-  const codexHelperSrcPath = path.join(tmpDir, 'node_modules', 'agent-virtual-office', 'public', 'hooks', 'office-status-codex.js')
+  const cliPath = path.join(tmpDir, 'node_modules', 'virtual-office-IA', 'bin', 'cli.js')
+  const hookSrcPath = path.join(tmpDir, 'node_modules', 'virtual-office-IA', 'public', 'hooks', 'office-status-hook.js')
+  const codexHookSrcPath = path.join(tmpDir, 'node_modules', 'virtual-office-IA', 'public', 'hooks', 'office-status-codex-hook.js')
+  const codexHelperSrcPath = path.join(tmpDir, 'node_modules', 'virtual-office-IA', 'public', 'hooks', 'office-status-codex.js')
   if (!existsSync(cliPath)) {
     fail('install-check', `bin/cli.js not found at: ${cliPath}`, 'Check package.json "files" whitelist includes bin/')
   }
