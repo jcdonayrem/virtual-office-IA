@@ -26,7 +26,7 @@
  */
 
 const HOOK_VERSION = '1.3.0'
-const HOOK_ID = 'agent-virtual-office/claude-hook'
+const HOOK_ID = 'virtual-office-ia/claude-hook'
 
 const fs = require('fs')
 const path = require('path')
