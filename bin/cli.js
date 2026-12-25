@@ -11,19 +11,19 @@ const command = args[0]
 
 function printHelp() {
   console.log(`
-  agent-virtual-office — Pixel-art virtual office for AI agents
+  virtual-office-ia — Local-first business AI agent office
 
   Usage:
-    npx github:KbWen/agent-virtual-office [options]
-    npx github:KbWen/agent-virtual-office setup       Install Claude Code hooks (one-time)
-    npx github:KbWen/agent-virtual-office setup --platform codex
+    npx github:jcdonayrem/virtual-office-IA [options]
+    npx github:jcdonayrem/virtual-office-IA setup       Install Claude Code hooks (one-time)
+    npx github:jcdonayrem/virtual-office-IA setup --platform codex
                                          Install Codex CLI hooks in this project
-    npx github:KbWen/agent-virtual-office setup --platform gemini
+    npx github:jcdonayrem/virtual-office-IA setup --platform gemini
                                          Install Gemini CLI hooks in this project
-    npx github:KbWen/agent-virtual-office uninstall   Remove Claude Code hooks
-    npx github:KbWen/agent-virtual-office uninstall --platform codex
+    npx github:jcdonayrem/virtual-office-IA uninstall   Remove Claude Code hooks
+    npx github:jcdonayrem/virtual-office-IA uninstall --platform codex
                                          Remove this project's Codex CLI hooks
-    npx github:KbWen/agent-virtual-office uninstall --platform gemini
+    npx github:jcdonayrem/virtual-office-IA uninstall --platform gemini
                                          Remove this project's Gemini CLI hooks
     node bin/cli.js serve             In a clone: serve the built bundle (no Vite needed)
 
@@ -38,8 +38,8 @@ function printHelp() {
     --version, -v  Show the version
 
   Quick start:
-    npx github:KbWen/agent-virtual-office setup   # one-time: install hooks
-    npx github:KbWen/agent-virtual-office        # start locally (dev mode)
+    npx github:jcdonayrem/virtual-office-IA setup   # one-time: install hooks
+    npx github:jcdonayrem/virtual-office-IA        # start locally (dev mode)
 
   Production / static deploy (needs a clone; the GitHub install has no built bundle):
     npm run build                    # build to dist/
@@ -60,7 +60,7 @@ if (args.includes('--version') || args.includes('-v')) {
 }
 // A mistyped or misplaced subcommand must not fall through to starting the server.
 const COMMANDS = ['setup', 'uninstall', 'serve']
-const USAGE = '  Usage: npx github:KbWen/agent-virtual-office [setup|uninstall|serve] [options]  (--help for details)'
+const USAGE = '  Usage: npx github:jcdonayrem/virtual-office-IA [setup|uninstall|serve] [options]  (--help for details)'
 const misplaced = args.slice(1).find(arg => COMMANDS.includes(arg))
 if (misplaced) {
   console.error(`  Error: The subcommand "${misplaced}" must come first, before any options.`)
@@ -1161,7 +1161,7 @@ if (command === 'setup') {
   if (!fs.existsSync(hookSrc)) {
     console.error('  Error: Hook source not found at ' + hookSrc)
     console.error('  Your installation may be corrupted. Try reinstalling:')
-    console.error('    npx github:KbWen/agent-virtual-office setup')
+    console.error('    npx github:jcdonayrem/virtual-office-IA setup')
     process.exit(1)
   }
   let hookBytes
@@ -1273,7 +1273,7 @@ if (command === 'setup') {
   Settings updated: ${settingsPath}
 
   Now run:
-    npx github:KbWen/agent-virtual-office
+    npx github:jcdonayrem/virtual-office-IA
 
   Requires: Claude Code (https://claude.ai/code) must be installed.
   Then use Claude Code in any project — the office will light up automatically.
@@ -1503,14 +1503,14 @@ if (command === 'serve') {
   const serverScript = path.join(root, 'server.mjs')
   if (!fs.existsSync(serverScript)) {
     console.error('  Error: server.mjs not found. Your installation may be corrupted.')
-    console.error('    git clone https://github.com/KbWen/agent-virtual-office.git')
+    console.error('    git clone https://github.com/jcdonayrem/virtual-office-IA.git')
     process.exit(1)
   }
   if (!fs.existsSync(path.join(root, 'dist', 'index.html'))) {
     console.error('  Error: production bundle not found. The GitHub install does not include one.')
     console.error('  Build it in a clone, then start the server there:')
-    console.error('    git clone https://github.com/KbWen/agent-virtual-office.git')
-    console.error('    cd agent-virtual-office && npm install && npm run build')
+    console.error('    git clone https://github.com/jcdonayrem/virtual-office-IA.git')
+    console.error('    cd virtual-office-IA && npm install && npm run build')
     console.error('    node server.mjs')
     process.exit(1)
   }
@@ -1665,7 +1665,7 @@ vite.on('close', (code) => {
   if (isStopping()) process.exit(0) // a requested stop: Vite's own signal exit code is not an error
   if (code) {
     console.error(`\n  Vite exited with code ${code}. If port ${port} is in use, try:`)
-    console.error(`    npx github:KbWen/agent-virtual-office --port=${parseInt(port) + 1}\n`)
+    console.error(`    npx github:jcdonayrem/virtual-office-IA --port=${parseInt(port) + 1}\n`)
   }
   process.exit(code || 0)
 })
