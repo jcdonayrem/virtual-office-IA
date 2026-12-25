@@ -102,12 +102,12 @@ The one-click setup copies the hook to `~/.claude/office-status-hook.js` and reg
 node bin/cli.js setup
 
 # Straight from the public GitHub repo (no clone, no npm publish needed):
-npx github:KbWen/agent-virtual-office setup
+npx github:KbWen/virtual-office-ia setup
 ```
 
 If a previously installed AVO Claude hook has the legacy version marker but no stable hook ID,
 setup refuses to replace it by default. For that known legacy copy only, pass its exact SHA-256:
-`npx github:KbWen/agent-virtual-office setup --migrate-legacy-claude=<64-character-sha256>`. The installer
+`npx github:KbWen/virtual-office-ia setup --migrate-legacy-claude=<64-character-sha256>`. The installer
 also checks the anchored AVO hook header and version before accepting the nominated digest, and
 backs up and verifies the exact old bytes as `~/.claude/office-status-hook.js.avo-claude-backup`.
 This option cannot authorize replacement of an unrecognized or edited non-AVO script.
@@ -170,7 +170,7 @@ marker and both capture files. See [capture mode](../README.md#opt-in-capture-mo
 ### Uninstall
 
 ```bash
-npx github:KbWen/agent-virtual-office uninstall
+npx github:KbWen/virtual-office-ia uninstall
 ```
 
 The hook registrations are removed from `~/.claude/settings.json` first, then the hook script and
@@ -207,9 +207,9 @@ does not claim complete multi-agent visibility across providers.
 From the project root, install the native Codex hooks with:
 
 ```bash
-npx github:KbWen/agent-virtual-office setup --platform codex
+npx github:KbWen/virtual-office-ia setup --platform codex
 # Remove only the exact owned entries and unchanged hook scripts:
-npx github:KbWen/agent-virtual-office uninstall --platform codex
+npx github:KbWen/virtual-office-ia uninstall --platform codex
 ```
 
 This project-local setup merges six core events (`UserPromptSubmit`, `PreToolUse`,
@@ -331,7 +331,7 @@ in a desktop host depends on that host's native hook support. When native delive
 Run the following from the project you want to observe, then launch Gemini CLI and the office from that same root:
 
 ```bash
-npx github:KbWen/agent-virtual-office setup --platform gemini
+npx github:KbWen/virtual-office-ia setup --platform gemini
 ```
 
 Gemini must trust the project and have hooks enabled. The six project-local registrations report turn, tool, permission and session events. See the [adapter requirements and uninstall command](../README.md#antigravity-and-gemini-cli-adapters).
@@ -353,7 +353,7 @@ curl -s -X POST http://localhost:5174/api/status \
 Or use the generic LLM bridge for file-watching mode:
 
 ```bash
-node node_modules/agent-virtual-office/public/hooks/generic-llm-bridge.js --port=5174
+node node_modules/virtual-office-ia/public/hooks/generic-llm-bridge.js --port=5174
 ```
 
 This watches for file changes and automatically updates the office. It reports only edits made while it runs, and stays quiet while a Claude Code session is writing status for the same project.
