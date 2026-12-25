@@ -1,14 +1,14 @@
 <div align="center">
 
-# Agent Virtual Office
+# Virtual Office IA
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](https://nodejs.org)
 [![React 19](https://img.shields.io/badge/react-19-61dafb.svg)](https://react.dev)
 
-**A little office for your coding agents.**
+**Una oficina visual para coordinar agentes de IA y trabajo empresarial.**
 
-See what they're up to while you get on with your own work.
+Visualiza la actividad de tus agentes y prepara la evolución hacia flujos empresariales autónomos.
 
 ![A pixel-art office with some agents working at their desks and others standing nearby](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/pixel/office-pixel-en.jpg)
 
@@ -72,26 +72,22 @@ Pet, plant, and idle-wave behaviors are optional, off by default, and can be ena
 
 ```bash
 # Straight from the public GitHub repo — no clone, no install:
-npx github:KbWen/agent-virtual-office
+npx github:jcdonayrem/virtual-office-IA
 
 # Using Claude Code? Wire up automatic status in one command:
-npx github:KbWen/agent-virtual-office setup
+npx github:jcdonayrem/virtual-office-IA setup
 ```
 
-This project is distributed from this GitHub repository. The identically named npm registry
-package belongs to a different repository (`shahwaiz90/virtual-office`); use the GitHub commands
-shown here for Agent Virtual Office.
+This project is distributed from the GitHub repository `jcdonayrem/virtual-office-IA`. Use the GitHub command shown here to run the local visual office.
 
-Open the browser tab it pops. The office is ready for a real source connection; live agent status
-appears when a connected source reports it. Ambient scenes are decoration, not evidence that an
-agent is working. There's no hosted backend, database, or WebSocket.
+Open the browser tab it pops. The existing visual observer continues to display status reported by connected coding tools. Ambient scenes are decoration, not evidence that an agent is working. The business-agent runtime, Hugging Face integration and Supabase persistence are being added separately; they are not available in this initial launcher yet.
 
 **Viewing from a phone or another PC.** By default the office listens on this computer only. To open
 it to your network, start it with `--host` and visit `http://<this computer's IP>:5174` from the other
 device:
 
 ```bash
-OFFICE_API_TOKEN=<secret> npx github:KbWen/agent-virtual-office --host
+OFFICE_API_TOKEN=<secret> npx github:jcdonayrem/virtual-office-IA --host
 ```
 
 `OFFICE_API_TOKEN` is required for API writes once set; in PowerShell set it first with
@@ -102,8 +98,8 @@ tasks and branches, so use `--host` only on a network you trust.
 <summary>Prefer to clone, or want options?</summary>
 
 ```bash
-git clone https://github.com/KbWen/agent-virtual-office.git
-cd agent-virtual-office
+git clone https://github.com/jcdonayrem/virtual-office-IA.git
+cd virtual-office-IA
 npm install
 npm run dev
 ```
@@ -137,10 +133,10 @@ curl -X POST http://localhost:5174/api/status \
 curl -X POST http://localhost:5174/api/event -d '{"event":"deploy-success"}'
 ```
 
-- **Claude Code** → `npx github:KbWen/agent-virtual-office setup` for lifecycle hooks.
-- **Optional Codex desktop hooks** → From each target project's root, run `npx github:KbWen/agent-virtual-office setup --platform codex`. If **Review hook** appears, expand and verify all six entries point to this project's adapter before choosing **Allow selected items**. Setup preserves `notify` and trust records; changed definitions may need review again. **Not now** leaves automatic Codex observation inactive. Manual alternatives: [bridge, Status API, or status helper](docs/INTEGRATIONS.md#native-codex-lifecycle-hooks).
+- **Claude Code** → `npx github:jcdonayrem/virtual-office-IA setup` for lifecycle hooks.
+- **Optional Codex desktop hooks** → From each target project's root, run `npx github:jcdonayrem/virtual-office-IA setup --platform codex`. If **Review hook** appears, expand and verify all six entries point to this project's adapter before choosing **Allow selected items**. Setup preserves `notify` and trust records; changed definitions may need review again. **Not now** leaves automatic Codex observation inactive. Manual alternatives: [bridge, Status API, or status helper](docs/INTEGRATIONS.md#native-codex-lifecycle-hooks).
 - **Codex CLI** → Use the same project-local setup and review with `/hooks`.
-- **Gemini CLI** → run `npx github:KbWen/agent-virtual-office setup --platform gemini` from the same project root as the office. This installs project-local hooks; see the requirements below.
+- **Gemini CLI** → run `npx github:jcdonayrem/virtual-office-IA setup --platform gemini` from the same project root as the office. This installs project-local hooks; see the requirements below.
 - **Antigravity desktop** → the office passively observes compatible local transcripts; see the limits below.
 - **Codex App bridge / GitHub Actions / any CI** → see the **[Integration guide](docs/INTEGRATIONS.md)**.
 
@@ -163,9 +159,9 @@ and a thinking label is inferred from elapsed time rather than directly observed
 return the agent to idle if supplied, but is not registered by this setup; cancellation without a
 delivered callback remains unobserved. Claude's separate event coverage is listed below.
 
-**Updating:** after updating, re-run `npx github:KbWen/agent-virtual-office setup` so the installed
+**Updating:** after updating, re-run `npx github:jcdonayrem/virtual-office-IA setup` so the installed
 hook is updated too. For Codex or Gemini hooks, also re-run `setup --platform codex` or
-`setup --platform gemini` from each project root. `npx github:KbWen/agent-virtual-office --version`
+`setup --platform gemini` from each project root. `npx github:jcdonayrem/virtual-office-IA --version`
 prints the version of the CLI that command just ran (npx fetches the current one), not the version
 of an installed hook or a running office.
 
@@ -191,9 +187,9 @@ Docker/remote use needs an explicitly mounted compatible root; the observer neve
 **Gemini CLI:** from your project's exact root, run:
 
 ```bash
-npx github:KbWen/agent-virtual-office setup --platform gemini
+npx github:jcdonayrem/virtual-office-IA setup --platform gemini
 # Remove only the owned project registrations and unchanged owned script:
-npx github:KbWen/agent-virtual-office uninstall --platform gemini
+npx github:jcdonayrem/virtual-office-IA uninstall --platform gemini
 ```
 
 Setup merges six uniquely named lifecycle/tool hooks into `.gemini/settings.json` and copies the
@@ -330,13 +326,13 @@ v1.4.0 started from one of these captures.
 <summary><b>Common issues</b></summary>
 
 **Office is blank — no agents appear**
-1. No hooks installed? Run `npx github:KbWen/agent-virtual-office setup`.
+1. No hooks installed? Run `npx github:jcdonayrem/virtual-office-IA setup`.
 2. Wrong directory? The office only shows sessions from the directory you launched it in — run it from
    your project root, or point it somewhere else with `OFFICE_PROJECT_ROOT=/path/to/project`.
 3. Stale status? Status expires after 5 minutes of inactivity — start a new session.
 4. Not using Claude Code? Push status with `curl` (see [Connect Your Agent](#connect-your-agent)).
 
-**Port 5174 in use** → `npx github:KbWen/agent-virtual-office --port=5175`
+**Port 5174 in use** → `npx github:jcdonayrem/virtual-office-IA --port=5175`
 
 **Browser doesn't open** (headless Linux / WSL / remote) → open `http://localhost:5174` manually.
 
@@ -365,7 +361,7 @@ Built with React and pure SVG, it runs entirely on your machine with no backend.
 
 ### How do I visualize Claude Code activity?
 
-Run `npx github:KbWen/agent-virtual-office setup` to register the supported Claude Code lifecycle
+Run `npx github:jcdonayrem/virtual-office-IA setup` to register the supported Claude Code lifecycle
 hooks. The office updates from callbacks the hook observes; unsupported and missing callbacks
 remain gaps, so setup does not mean every tool or state is captured. See the
 [event coverage table](#hook-events-registered-by-setup).
@@ -394,7 +390,7 @@ is off by default. Keep its marker absent normally and never share an unsanitize
 
 ### Do I need to install anything?
 
-No. `npx github:KbWen/agent-virtual-office` runs it straight from the public GitHub repo. The only
+No. `npx github:jcdonayrem/virtual-office-IA` runs it straight from the public GitHub repo. The only
 requirement is Node.js ≥ 22.
 
 ## Tech stack
