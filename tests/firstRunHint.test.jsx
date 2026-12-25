@@ -16,7 +16,7 @@ describe('copy', () => {
     const writeText = vi.fn(async () => {})
     const select = vi.fn()
     expect(await copyCommand(SETUP_COMMAND, { clipboard: { writeText }, select })).toBe('copied')
-    expect(writeText).toHaveBeenCalledWith('npx github:jcdonayrem/virtual-office-IA setup')
+    expect(writeText).toHaveBeenCalledWith('npx github:jcdonayrem/virtual-office-ia setup')
     expect(select).not.toHaveBeenCalled()
   })
 
@@ -48,7 +48,7 @@ describe('message', () => {
     const out = html({ health: null })
     expect(out).not.toContain('<svg')
     expect(out).toContain('data-connection-hint="1"')
-    expect(out).toMatch(/<code[^>]*class="[^"]*select-all[^"]*"[^>]*>npx github:KbWen\/agent-virtual-office setup<\/code>/)
+    expect(out).toMatch(/<code[^>]*class="[^"]*select-all[^"]*"[^>]*>npx github:jcdonayrem\/virtual-office-ia setup<\/code>/)
     expect(out).toMatch(/<button type="button"[^>]*>Copy command<\/button>/)
     expect(out).toContain('text-[14px]')
     expect(out).toContain('text-[12px]')
