@@ -64,9 +64,7 @@
     "Dockerfile",
     "docker-compose.yml",
     "docs/deployment/",
-    "backend/",
     "config/",
-    "shared/",
     "supabase/",
     "docs/implementation/",
     ".env.example"
