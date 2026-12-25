@@ -10,7 +10,7 @@
 
 Visualiza la actividad de tus agentes y prepara la evolución hacia flujos empresariales autónomos.
 
-![A pixel-art office with some agents working at their desks and others standing nearby](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/pixel/office-pixel-en.jpg)
+![A pixel-art office with some agents working at their desks and others standing nearby](https://raw.githubusercontent.com/jcdonayrem/agent-virtual-office/main/docs/assets/pixel/office-pixel-en.jpg)
 
 <sub><i>Pixel look with sample statuses.</i></sub>
 
@@ -27,13 +27,13 @@ your pick, and the crew carries on.
 
 | Change the look | Poke to peek |
 | :---: | :---: |
-| ![Classic and Pixel alternate while the crew stays in place](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/pixel/appearance-switch.gif) | ![A character bobs and shows its status when poked](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/office-poke.gif) |
+| ![Classic and Pixel alternate while the crew stays in place](https://raw.githubusercontent.com//agent-virtual-office/main/docs/assets/pixel/appearance-switch.gif) | ![A character bobs and shows its status when poked](https://raw.githubusercontent.com//agent-virtual-office/main/docs/assets/office-poke.gif) |
 | **Squeeze the paper star** | **Send an office postcard** |
-| ![A long press on the paper star, then its spring back](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/marketing/paper-star.gif) | ![Opening the postcard, choosing the Cat sticker, and closing it](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/marketing/postcard.gif) |
+| ![A long press on the paper star, then its spring back](https://raw.githubusercontent.com/jcdonayrem/agent-virtual-office/main/docs/assets/marketing/paper-star.gif) | ![Opening the postcard, choosing the Cat sticker, and closing it](https://raw.githubusercontent.com/jcdonayrem/agent-virtual-office/main/docs/assets/marketing/postcard.gif) |
 | **On the job? They sit down** | **繁體中文 built in** |
-| ![Close-up: PM types facing you; the Architect works at the desk behind the chair back](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/pixel/desk-closeup.jpg) | ![The Classic look at night with Traditional Chinese labels](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/screenshot-zh-TW.jpg) |
+| ![Close-up: PM types facing you; the Architect works at the desk behind the chair back](https://raw.githubusercontent.com/jcdonayrem/agent-virtual-office/main/docs/assets/pixel/desk-closeup.jpg) | ![The Classic look at night with Traditional Chinese labels](https://raw.githubusercontent.com/jcdonayrem/agent-virtual-office/main/docs/screenshot-zh-TW.jpg) |
 
-[Side-by-side comparison](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/pixel/classic-vs-pixel.jpg) · [Posters & GIF files](docs/assets/marketing/README.md)
+[Side-by-side comparison](https://raw.githubusercontent.com/jcdonayrem/agent-virtual-office/main/docs/assets/pixel/classic-vs-pixel.jpg) · [Posters & GIF files](docs/assets/marketing/README.md)
 
 ## Meet the Team
 
