@@ -11,7 +11,7 @@ const command = args[0]
 
 function printHelp() {
   console.log(`
-  virtual-office-ia — Local-first business AI agent office
+  virtual-office-ia — Visual AI-agent office (business runtime in development)
 
   Usage:
     npx github:jcdonayrem/virtual-office-IA [options]
@@ -45,7 +45,7 @@ function printHelp() {
     npm run build                    # build to dist/
     node server.mjs                  # serve dist/ + /api/status
 
-  Then use Claude Code in any project — the office lights up automatically.
+  Existing Claude Code, Codex and Gemini status bridges remain available. Business-agent execution is being implemented separately.
 `)
 }
 
