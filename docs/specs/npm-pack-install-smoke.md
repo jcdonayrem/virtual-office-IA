@@ -9,7 +9,7 @@ last_updated: 2026-06-10
 
 ## Problem
 
-Users consume this project as `npx agent-virtual-office` from the npm tarball — a DIFFERENT
+Users consume this project as `npx virtual-office-ia` from the npm tarball — a DIFFERENT
 artifact than the git checkout CI tests: the `files` whitelist decides what ships (no `dist/`,
 no `tests/`, no `scripts/`), `bin/cli.js` is the entrypoint, and the hook must run standalone
 from inside `node_modules`. None of that is exercised by any gate today; a `files` omission or a
@@ -20,16 +20,16 @@ caused re-install on every launch).
 
 - **AC-1 Tracked harness** `scripts/pack-smoke.mjs`: `npm pack` the repo → create a temp dir →
   `npm init -y` + `npm install <tarball>` → then assert, all inside the temp dir:
-  1. `npx agent-virtual-office setup` exits 0 AND `.claude/settings.json` registers the hook for
+  1. `npx virtual-office-ia setup` exits 0 AND `.claude/settings.json` registers the hook for
      ALL 8 events (PreToolUse, PostToolUse, SubagentStart, SubagentStop, UserPromptSubmit, Stop →
      verify the actual list in cli.js incl. H5's PermissionDenied + StopFailure) with a hook path
      that EXISTS on disk.
   2. Setup is idempotent: running it twice yields no duplicate entries.
   3. The installed hook runs standalone: pipe a no-op JSON event to
-     `node node_modules/agent-virtual-office/public/hooks/office-status-hook.js` → exit 0,
+     `node node_modules/virtual-office-ia/public/hooks/office-status-hook.js` → exit 0,
      no stderr (zero-dep claim verified in the installed context).
   4. The Quick-Start boot path works: spawn the default dev-mode start
-     (`npx agent-virtual-office --port=<free>`), poll `/api/health` until ok (≤90s budget —
+     (`npx virtual-office-ia --port=<free>`), poll `/api/health` until ok (≤90s budget —
      first run may npm-install dev deps per the launcher design), then GET `/` → 200 + HTML
      containing the app root. Kill the child (and any spawned subprocess tree) in finally.
   5. Exit non-zero with diagnostics on ANY failure; clean up temp dir + tarball.
