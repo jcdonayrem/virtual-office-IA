@@ -2,7 +2,7 @@
 import { t } from '../i18n'
 
 // Not translated: it is what the user pastes into a terminal.
-export const SETUP_COMMAND = 'npx github:KbWen/agent-virtual-office setup'
+export const SETUP_COMMAND = 'npx github:jcdonayrem/virtual-office-IA setup'
 
 // AVO-243: the lines say why the office is empty. Only the plain first run offers the command.
 export function firstRunContent(health) {
