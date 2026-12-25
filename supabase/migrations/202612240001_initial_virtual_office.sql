@@ -45,8 +45,8 @@ create table if not exists public.agents (
   id text primary key,
   display_name text not null,
   role text not null,
-  model_id text not null,
-  enabled boolean not null default true,
+  model_id text,
+  enabled boolean not null default false,
   config jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
