@@ -10,7 +10,7 @@
 
 忙自己的事時，也能順手看看大家的動靜。
 
-![像素畫風的辦公室，有些角色坐在桌前工作，其他人站在一旁](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/pixel/office-pixel-zh-TW.jpg)
+![像素畫風的辦公室，有些角色坐在桌前工作，其他人站在一旁](https://raw.githubusercontent.com/jcdonayrem/virtual-office-IA/main/docs/assets/pixel/office-pixel-zh-TW.jpg)
 
 <sub><i>像素畫風實拍，畫面為示範狀態。</i></sub>
 
@@ -26,13 +26,13 @@
 
 | 換個畫風 | 戳一下看看 |
 | :---: | :---: |
-| ![經典與像素畫風交替，角色留在原位](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/pixel/appearance-switch.gif) | ![角色被戳一下會晃動，並顯示目前狀態](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/office-poke.gif) |
+| ![經典與像素畫風交替，角色留在原位](https://raw.githubusercontent.com/jcdonayrem/virtual-office-IA/main/docs/assets/pixel/appearance-switch.gif) | ![角色被戳一下會晃動，並顯示目前狀態](https://raw.githubusercontent.com/jcdonayrem/virtual-office-IA/main/docs/assets/office-poke.gif) |
 | **捏捏紙星星** | **寄張辦公室明信片** |
-| ![長按紙星星，再看它彈回來](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/marketing/paper-star.gif) | ![打開明信片、選小貓貼紙，再關閉預覽](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/marketing/postcard.gif) |
+| ![長按紙星星，再看它彈回來](https://raw.githubusercontent.com/jcdonayrem/virtual-office-IA/main/docs/assets/marketing/paper-star.gif) | ![打開明信片、選小貓貼紙，再關閉預覽](https://raw.githubusercontent.com/jcdonayrem/virtual-office-IA/main/docs/assets/marketing/postcard.gif) |
 | **在忙？就會坐下** | **也有英文介面** |
-| ![特寫：PM 面向你打字，建築師坐在椅背後面工作](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/pixel/desk-closeup.jpg) | ![經典畫風的夜晚辦公室，英文介面](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/screenshot.jpg) |
+| ![特寫：PM 面向你打字，建築師坐在椅背後面工作](https://raw.githubusercontent.com/jcdonayrem/virtual-office-IA/main/docs/assets/pixel/desk-closeup.jpg) | ![經典畫風的夜晚辦公室，英文介面](https://raw.githubusercontent.com/jcdonayrem/virtual-office-IA/main/docs/screenshot.jpg) |
 
-[兩種畫風並排看](https://raw.githubusercontent.com/KbWen/agent-virtual-office/main/docs/assets/pixel/classic-vs-pixel.jpg) · [宣傳圖與 GIF 素材](docs/assets/marketing/README.md)
+[兩種畫風並排看](https://raw.githubusercontent.com/jcdonayrem/virtual-office-IA/main/docs/assets/pixel/classic-vs-pixel.jpg) · [宣傳圖與 GIF 素材](docs/assets/marketing/README.md)
 
 ## 他們在幹嘛？
 
@@ -69,10 +69,10 @@
 
 ```bash
 # 直接從公開的 GitHub repo 跑 —— 不用 clone、不用安裝：
-npx github:KbWen/agent-virtual-office
+npx github:jcdonayrem/virtual-office-IA
 
 # 用 Claude Code？一行指令接好自動狀態：
-npx github:KbWen/agent-virtual-office setup
+npx github:jcdonayrem/virtual-office-IA setup
 ```
 
 本專案由此 GitHub repository 發行。同名的 npm registry 套件屬於另一個 repository
@@ -84,7 +84,7 @@ npx github:KbWen/agent-virtual-office setup
 `http://<這台電腦的 IP>:5174`：
 
 ```bash
-OFFICE_API_TOKEN=<secret> npx github:KbWen/agent-virtual-office --host
+OFFICE_API_TOKEN=<secret> npx github:jcdonayrem/virtual-office-IA --host
 ```
 
 設了 `OFFICE_API_TOKEN` 之後，API 寫入一定要帶 token；PowerShell 請先執行 `$env:OFFICE_API_TOKEN="<secret>"`。
@@ -94,8 +94,8 @@ OFFICE_API_TOKEN=<secret> npx github:KbWen/agent-virtual-office --host
 <summary>想用 clone，或需要更多選項？</summary>
 
 ```bash
-git clone https://github.com/KbWen/agent-virtual-office.git
-cd agent-virtual-office
+git clone https://github.com/jcdonayrem/virtual-office-IA.git
+cd virtual-office-IA
 npm install
 npm run dev
 ```
@@ -124,16 +124,16 @@ curl -X POST http://localhost:5174/api/status \
 curl -X POST http://localhost:5174/api/event -d '{"event":"deploy-success"}'
 ```
 
-- **Claude Code** → `npx github:KbWen/agent-virtual-office setup` 註冊支援的 lifecycle hooks；狀態依 hook 實際觀察到的 callback 更新，未支援或缺少的事件仍有缺口。
-- **選擇性的 Codex 桌面版 hooks** → 在每個目標專案根目錄執行 `npx github:KbWen/agent-virtual-office setup --platform codex`。若出現 **Review hook**，展開六個項目，確認都指向這個專案的 adapter，再選 **Allow selected items**。安裝會保留 `notify` 與 trust records；定義變更後可能需要重新核准。選 **Not now** 會讓 Codex 自動觀察保持停用。手動替代方式：[bridge、Status API 或 status helper](docs/INTEGRATIONS.md#native-codex-lifecycle-hooks)。
+- **Claude Code** → `npx github:jcdonayrem/virtual-office-IA setup` 註冊支援的 lifecycle hooks；狀態依 hook 實際觀察到的 callback 更新，未支援或缺少的事件仍有缺口。
+- **選擇性的 Codex 桌面版 hooks** → 在每個目標專案根目錄執行 `npx github:jcdonayrem/virtual-office-IA setup --platform codex`。若出現 **Review hook**，展開六個項目，確認都指向這個專案的 adapter，再選 **Allow selected items**。安裝會保留 `notify` 與 trust records；定義變更後可能需要重新核准。選 **Not now** 會讓 Codex 自動觀察保持停用。手動替代方式：[bridge、Status API 或 status helper](docs/INTEGRATIONS.md#native-codex-lifecycle-hooks)。
 - **Codex CLI** → 使用相同的專案本機安裝方式，並以 `/hooks` 檢查與核准。
-- **Gemini CLI** → 在與辦公室相同的專案根目錄執行 `npx github:KbWen/agent-virtual-office setup --platform gemini`。這會安裝專案本機 hooks；需求見下方。
+- **Gemini CLI** → 在與辦公室相同的專案根目錄執行 `npx github:jcdonayrem/virtual-office-IA setup --platform gemini`。這會安裝專案本機 hooks；需求見下方。
 - **Antigravity 桌面版** → 辦公室被動觀察相容的本機 transcript；限制見下方。
 - **Codex App bridge / GitHub Actions / 任何 CI** → 見 **[整合指南](docs/INTEGRATIONS.md)**。
 
 手動狀態回報反映呼叫者提供的內容；檔案監看只反映觀察到的檔案變化，兩者都不能證明 Codex 執行過工具。核准原生 hook 代表允許本機 adapter 程式碼執行，請先檢查 adapter 與 helper；定義的 hash 不會驗證參照腳本的內容。Codex 原生 adapter 不保留原始 prompt、參數或輸出，但會把狀態中繼資料寫入本機檔案並由辦公室 API 提供；GitHub dev 啟動器預設對 LAN 開放，`npm run dev` 預設 localhost；production `serve` 預設只綁 localhost。`OFFICE_API_TOKEN` 只保護寫入，不保護狀態讀取或 SSE。Claude 另有可選的原始事件擷取模式，可能包含 prompt 與工具內容，預設關閉；平常請勿建立擷取標記，也不要分享未清理的擷取檔。見[擷取模式](#選擇性開啟的事件擷取模式-avo-153)與[整合指南](docs/INTEGRATIONS.md#native-codex-lifecycle-hooks)。
 
-**更新：**更新後請重新執行 `npx github:KbWen/agent-virtual-office setup`，讓已安裝的 hook 一併更新。若使用 Codex 或 Gemini hooks，也請在各專案根目錄重新執行 `setup --platform codex` 或 `setup --platform gemini`。`npx github:KbWen/agent-virtual-office --version` 印出的是這次指令所執行的 CLI 版本（npx 會抓取目前版本），不是已安裝的 hook 或執行中辦公室的版本。
+**更新：**更新後請重新執行 `npx github:jcdonayrem/virtual-office-IA setup`，讓已安裝的 hook 一併更新。若使用 Codex 或 Gemini hooks，也請在各專案根目錄重新執行 `setup --platform codex` 或 `setup --platform gemini`。`npx github:jcdonayrem/virtual-office-IA --version` 印出的是這次指令所執行的 CLI 版本（npx 會抓取目前版本），不是已安裝的 hook 或執行中辦公室的版本。
 
 ### Codex 原生 hooks 能顯示什麼
 
@@ -150,9 +150,9 @@ Docker／遠端使用需要明確掛載相容的根目錄；觀察器不會自�
 **Gemini CLI：**在你的專案根目錄執行：
 
 ```bash
-npx github:KbWen/agent-virtual-office setup --platform gemini
+npx github:jcdonayrem/virtual-office-IA setup --platform gemini
 # 只移除本工具擁有的專案註冊項目與未修改過的腳本：
-npx github:KbWen/agent-virtual-office uninstall --platform gemini
+npx github:jcdonayrem/virtual-office-IA uninstall --platform gemini
 ```
 
 安裝會把六個各自命名的 lifecycle／工具 hook 合併到 `.gemini/settings.json`，並把獨立腳本複製到 `.gemini/hooks/`。還原設定前，請先檢查本機的安裝前備份。專案必須在 Gemini CLI 中受信任且啟用 hooks；停用專案 hooks 是支援的「無觀察」狀態。請從同一個根目錄啟動 Gemini 與辦公室；刻意不把模糊的子目錄啟動對應到猜測的上層專案。參見官方的 [hook 參考文件](https://geminicli.com/docs/hooks/reference/)與[受信任資料夾說明](https://geminicli.com/docs/cli/trusted-folders/)。
@@ -261,13 +261,13 @@ window.__office_config__ = {
 <summary><b>常見問題</b></summary>
 
 **辦公室一片空白 — 沒有小人**
-1. 沒裝 hook？跑 `npx github:KbWen/agent-virtual-office setup`。
+1. 沒裝 hook？跑 `npx github:jcdonayrem/virtual-office-IA setup`。
 2. 目錄不對？辦公室只顯示「啟動它的那個目錄」的 session —— 請在專案根目錄執行，或用
    `OFFICE_PROJECT_ROOT=/path/to/project` 指到別處。
 3. 狀態過期？閒置 5 分鐘後狀態會過期 —— 開一個新 session。
 4. 沒在用 Claude Code？用 `curl` 推狀態（見[接上你的 Agent](#接上你的-agent)）。
 
-**埠 5174 被佔用** → `npx github:KbWen/agent-virtual-office --port=5175`
+**埠 5174 被佔用** → `npx github:jcdonayrem/virtual-office-IA --port=5175`
 
 **瀏覽器沒自動打開**（headless Linux / WSL / 遠端）→ 手動打開 `http://localhost:5174`。
 
@@ -294,7 +294,7 @@ window.__office_config__ = {
 
 ### 怎麼把 Claude Code 的活動視覺化?
 
-執行 `npx github:KbWen/agent-virtual-office setup` 以註冊 Claude Code 支援的 lifecycle hooks。辦公室會依 hook 實際觀察到的 callback 更新；未支援或缺少的 callback 仍有觀察缺口，並非每個工具或狀態都會被捕捉。見本頁上方的事件涵蓋表。
+執行 `npx github:jcdonayrem/virtual-office-IA setup` 以註冊 Claude Code 支援的 lifecycle hooks。辦公室會依 hook 實際觀察到的 callback 更新；未支援或缺少的 callback 仍有觀察缺口，並非每個工具或狀態都會被捕捉。見本頁上方的事件涵蓋表。
 
 ### 支援 Codex、Gemini CLI 或 CI 嗎?
 
@@ -312,7 +312,7 @@ window.__office_config__ = {
 
 ### 需要安裝什麼嗎?
 
-不用。`npx github:KbWen/agent-virtual-office` 直接從公開 GitHub repo 跑起來,唯一需求是 Node.js ≥ 22。
+不用。`npx github:jcdonayrem/virtual-office-IA` 直接從公開 GitHub repo 跑起來,唯一需求是 Node.js ≥ 22。
 
 ## 技術選型
 
