@@ -13,19 +13,19 @@ Goal: Enable Codex (Web / App) to quickly load the workflow-first behavior of Ag
 
 **Linux / macOS / Git Bash:**
 ```bash
-git clone https://github.com/KbWen/agentic-os.git
+git clone https://github.com/jcdonayrem/agentic-os.git
 ./agentic-os/installers/deploy_brain.sh .
 ```
 
 **Windows (PowerShell):**
 ```powershell
-git clone https://github.com/KbWen/agentic-os.git
+git clone https://github.com/jcdonayrem/agentic-os.git
 powershell -ExecutionPolicy Bypass -File .\agentic-os\installers\deploy_brain.ps1 .
 ```
 
 **Windows (CMD):**
 ```cmd
-git clone https://github.com/KbWen/agentic-os.git
+git clone https://github.com/jcdonayrem/agentic-os.git
 .\agentic-os\installers\deploy_brain.cmd .
 ```
 
@@ -69,7 +69,7 @@ The npm registry's identically named package belongs to a different project
 GitHub source distribution from the Agent Virtual Office project root:
 
 ```bash
-npx github:KbWen/agent-virtual-office setup --platform codex
+npx github:jcdonayrem/agent-virtual-office setup --platform codex
 ```
 
 This installs project-local hooks for prompt, tool, permission, turn-stop, and session-end events
@@ -100,7 +100,7 @@ review. Hash-based approval does not promise project-isolated trust. CLI users c
 with `/hooks`; this is separate from the desktop review flow. The installer does not edit global
 Codex settings, trust records, or `notify`.
 Remove only unchanged owned files and exact owned hook entries with
-`npx github:KbWen/agent-virtual-office uninstall --platform codex`. See [`docs/INTEGRATIONS.md`](../docs/INTEGRATIONS.md)
+`npx github:jcdonayrem/agent-virtual-office uninstall --platform codex`. See [`docs/INTEGRATIONS.md`](../docs/INTEGRATIONS.md)
 for observed states and lifecycle limits.
 
 The right first command depends on your starting point. **Always start with this preamble**:
