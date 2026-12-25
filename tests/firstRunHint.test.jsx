@@ -16,7 +16,7 @@ describe('copy', () => {
     const writeText = vi.fn(async () => {})
     const select = vi.fn()
     expect(await copyCommand(SETUP_COMMAND, { clipboard: { writeText }, select })).toBe('copied')
-    expect(writeText).toHaveBeenCalledWith('npx github:KbWen/agent-virtual-office setup')
+    expect(writeText).toHaveBeenCalledWith('npx github:jcdonayrem/virtual-office-IA setup')
     expect(select).not.toHaveBeenCalled()
   })
 
