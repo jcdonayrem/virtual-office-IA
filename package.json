@@ -1,7 +1,7 @@
 {
   "name": "virtual-office-ia",
   "version": "2.0.0",
-  "description": "Local-first business AI agent office with a visual workspace, Hugging Face inference and Supabase persistence.",
+  "description": "Visual AI-agent office evolving toward a local-first business agent runtime with Hugging Face and Supabase.",
   "main": "bin/cli.js",
   "bin": {
     "virtual-office-ia": "./bin/cli.js"
