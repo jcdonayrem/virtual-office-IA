@@ -134,3 +134,8 @@ office-hook-capture.jsonl
 
 # End Agentic OS Template - Downstream Ignore Defaults
 
+
+# Virtual Office IA local secrets and runtime configuration
+.env
+.env.*
+!.env.example
