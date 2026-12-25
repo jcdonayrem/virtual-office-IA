@@ -12,8 +12,14 @@
       "temperature": 0.2,
       "max_tokens": 6000,
       "autonomy": "L2",
-      "tools": ["agent.delegate", "task.read", "project.read", "artifact.write"],
-      "output_schema": "orchestration-plan"
+      "tools": [
+        "agent.delegate",
+        "task.read",
+        "project.read",
+        "artifact.write"
+      ],
+      "output_schema": "orchestration-plan",
+      "status": "planned"
     },
     {
       "id": "data_eng",
@@ -24,8 +30,14 @@
       "temperature": 0.1,
       "max_tokens": 6000,
       "autonomy": "L1",
-      "tools": ["document.read", "dataset.profile", "dataset.validate", "sql.readonly"],
-      "output_schema": "data-quality-report"
+      "tools": [
+        "document.read",
+        "dataset.profile",
+        "dataset.validate",
+        "sql.readonly"
+      ],
+      "output_schema": "data-quality-report",
+      "status": "planned"
     },
     {
       "id": "bi_rgm",
@@ -36,8 +48,13 @@
       "temperature": 0.2,
       "max_tokens": 7000,
       "autonomy": "L1",
-      "tools": ["dataset.read", "analytics.calculate", "artifact.write"],
-      "output_schema": "commercial-analysis"
+      "tools": [
+        "dataset.read",
+        "analytics.calculate",
+        "artifact.write"
+      ],
+      "output_schema": "commercial-analysis",
+      "status": "planned"
     },
     {
       "id": "finance_pnl",
@@ -48,8 +65,14 @@
       "temperature": 0.1,
       "max_tokens": 7000,
       "autonomy": "L1",
-      "tools": ["dataset.read", "finance.calculate", "scenario.analyze", "artifact.write"],
-      "output_schema": "financial-analysis"
+      "tools": [
+        "dataset.read",
+        "finance.calculate",
+        "scenario.analyze",
+        "artifact.write"
+      ],
+      "output_schema": "financial-analysis",
+      "status": "planned"
     },
     {
       "id": "brand_strategy",
@@ -60,8 +83,13 @@
       "temperature": 0.3,
       "max_tokens": 6000,
       "autonomy": "L1",
-      "tools": ["document.read", "research.read", "artifact.write"],
-      "output_schema": "brand-review"
+      "tools": [
+        "document.read",
+        "research.read",
+        "artifact.write"
+      ],
+      "output_schema": "brand-review",
+      "status": "planned"
     },
     {
       "id": "trade_marketing",
@@ -72,8 +100,14 @@
       "temperature": 0.3,
       "max_tokens": 6000,
       "autonomy": "L2",
-      "tools": ["document.read", "dataset.read", "research.read", "artifact.write"],
-      "output_schema": "trade-marketing-plan"
+      "tools": [
+        "document.read",
+        "dataset.read",
+        "research.read",
+        "artifact.write"
+      ],
+      "output_schema": "trade-marketing-plan",
+      "status": "planned"
     },
     {
       "id": "sop_ops",
@@ -84,8 +118,13 @@
       "temperature": 0.1,
       "max_tokens": 6000,
       "autonomy": "L1",
-      "tools": ["dataset.read", "operations.calculate", "artifact.write"],
-      "output_schema": "sop-analysis"
+      "tools": [
+        "dataset.read",
+        "operations.calculate",
+        "artifact.write"
+      ],
+      "output_schema": "sop-analysis",
+      "status": "planned"
     },
     {
       "id": "qa_auditor",
@@ -96,8 +135,14 @@
       "temperature": 0.1,
       "max_tokens": 7000,
       "autonomy": "L1",
-      "tools": ["artifact.read", "evidence.verify", "policy.read", "audit.append"],
-      "output_schema": "qa-decision"
+      "tools": [
+        "artifact.read",
+        "evidence.verify",
+        "policy.read",
+        "audit.append"
+      ],
+      "output_schema": "qa-decision",
+      "status": "planned"
     },
     {
       "id": "pmo_projects",
@@ -108,20 +153,33 @@
       "temperature": 0.2,
       "max_tokens": 6000,
       "autonomy": "L2",
-      "tools": ["approval.read", "project.plan", "task.create", "artifact.write"],
-      "output_schema": "project-plan"
+      "tools": [
+        "approval.read",
+        "project.plan",
+        "task.create",
+        "artifact.write"
+      ],
+      "output_schema": "project-plan",
+      "status": "planned"
     },
     {
       "id": "comms_dispatch",
       "name": "You",
       "role": "Communications Gate",
       "purpose": "Drafts the executive summary and prepares delivery to the internal feed, Notion or WhatsApp through separately authorized connectors.",
-      "model": "Qwen/Qwen2.5-32B-Instruct",
+      "model": null,
       "temperature": 0.3,
       "max_tokens": 5000,
       "autonomy": "L2",
-      "tools": ["artifact.read", "summary.compose", "notion.draft", "whatsapp.draft", "feed.publish"],
-      "output_schema": "executive-communication"
+      "tools": [
+        "artifact.read",
+        "summary.compose",
+        "notion.draft",
+        "whatsapp.draft",
+        "feed.publish"
+      ],
+      "output_schema": "executive-communication",
+      "status": "planned"
     }
   ]
 }
