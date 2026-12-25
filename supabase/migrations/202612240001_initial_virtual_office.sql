@@ -205,6 +205,68 @@ alter table public.documents enable row level security;
 alter table public.audit_events enable row level security;
 alter table public.usage_events enable row level security;
 
+-- Remove existing policies to make the migration idempotent.
+
+DROP POLICY IF EXISTS
+  "organization members can read organizations"
+ON public.organizations;
+
+DROP POLICY IF EXISTS
+  "members can read membership in their organizations"
+ON public.organization_members;
+
+DROP POLICY IF EXISTS
+  "members can read workspaces"
+ON public.workspaces;
+
+DROP POLICY IF EXISTS
+  "members can read projects"
+ON public.projects;
+
+DROP POLICY IF EXISTS
+  "members can read agent registry"
+ON public.agents;
+
+DROP POLICY IF EXISTS
+  "authenticated users can read agent registry"
+ON public.agents;
+
+DROP POLICY IF EXISTS
+  "members can read tasks"
+ON public.tasks;
+
+DROP POLICY IF EXISTS
+  "members can read agent runs"
+ON public.agent_runs;
+
+DROP POLICY IF EXISTS
+  "members can read tool executions"
+ON public.tool_executions;
+
+DROP POLICY IF EXISTS
+  "members can read approvals"
+ON public.approvals;
+
+DROP POLICY IF EXISTS
+  "members can read documents"
+ON public.documents;
+
+DROP POLICY IF EXISTS
+  "members can read audit events"
+ON public.audit_events;
+
+DROP POLICY IF EXISTS
+  "administrators can read audit events"
+ON public.audit_events;
+
+DROP POLICY IF EXISTS
+  "members can read usage events"
+ON public.usage_events;
+
+DROP POLICY IF EXISTS
+  "administrators can read usage events"
+ON public.usage_events;
+
 create policy "organization members can read organizations"
 on public.organizations for select to authenticated
 using (public.is_org_member(id));
