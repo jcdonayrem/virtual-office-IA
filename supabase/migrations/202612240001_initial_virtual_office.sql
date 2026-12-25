@@ -320,32 +320,34 @@ using (public.is_org_member(organization_id));
 -- Audit events remain append-only for authenticated clients; backend service role is
 -- restricted operationally and must never be exposed to browser code.
 
-insert into storage.buckets (id, name, public)
-values ('virtual-office-private', 'virtual-office-private', false)
-on conflict (id) do nothing;
+-- PRIVATE STORAGE: browser read-only access.
 
-create policy "organization members can read private project files"
-on storage.objects for select to authenticated
-using (
-  bucket_id = 'virtual-office-private'
-  and public.is_org_member(((storage.foldername(name))[1])::uuid)
-);
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('virtual-office-private', 'virtual-office-private', false)
+ON CONFLICT (id) DO NOTHING;
 
-create policy "organization members can upload private project files"
-on storage.objects for insert to authenticated
-with check (
-  bucket_id = 'virtual-office-private'
-  and public.is_org_member(((storage.foldername(name))[1])::uuid)
-);
+DROP POLICY IF EXISTS
+  "organization members can read private project files"
+ON storage.objects;
 
-create policy "organization admins can delete private project files"
-on storage.objects for delete to authenticated
-using (
+DROP POLICY IF EXISTS
+  "organization members can upload private project files"
+ON storage.objects;
+
+DROP POLICY IF EXISTS
+  "organization admins can delete private project files"
+ON storage.objects;
+
+CREATE POLICY "organization members can read private project files"
+ON storage.objects FOR SELECT TO authenticated
+USING (
   bucket_id = 'virtual-office-private'
-  and exists (
-    select 1 from public.organization_members m
-    where m.organization_id = ((storage.foldername(name))[1])::uuid
-      and m.user_id = (select auth.uid())
-      and m.role in ('owner','admin')
-  )
+  AND CASE
+    WHEN (storage.foldername(name))[1] ~*
+      '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+    THEN public.is_org_member(
+      ((storage.foldername(name))[1])::uuid
+    )
+    ELSE false
+  END
 );
