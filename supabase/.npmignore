@@ -1,0 +1,4 @@
+# Exclude local Supabase state and SQL backups
+.branches/
+.temp/
+**/*.bak

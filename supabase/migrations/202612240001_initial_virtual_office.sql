@@ -47,6 +47,7 @@ create table if not exists public.projects (
   created_by uuid not null references auth.users(id) on delete restrict,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  UNIQUE (organization_id, id),
   foreign key (organization_id, workspace_id) references public.workspaces(organization_id, id)
 );
 
@@ -414,13 +415,6 @@ $$;
 REVOKE ALL ON FUNCTION public.protect_agent_run_started_at()
 FROM PUBLIC, anon, authenticated;
 
-DROP TRIGGER IF EXISTS agent_runs_protect_started_at
-ON public.agent_runs;
-
-CREATE TRIGGER agent_runs_protect_started_at
-BEFORE INSERT OR UPDATE ON public.agent_runs
-FOR EACH ROW
-EXECUTE FUNCTION public.protect_agent_run_started_at();
 CREATE TRIGGER agent_runs_protect_started_at
 BEFORE INSERT OR UPDATE ON public.agent_runs
 FOR EACH ROW

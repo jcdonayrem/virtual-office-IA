@@ -47,31 +47,18 @@ const PACKAGE_NAME = JSON.parse(
 
 // ── Canonical Claude hook event list ──────────────────────────────────────────
 // hooks-config.json is the hand-wiring SSoT; parity tests ensure CLI setup matches it.
-//const HOOK_EVENTS = Object.keys(JSON.parse(readFileSync(
-//  path.join(ROOT, 'public', 'hooks', 'hooks-config.json'), 'utf8',
-//)).hooks)
-//const GEMINI_EVENTS = ['BeforeAgent', 'BeforeTool', 'AfterTool', 'AfterAgent', 'Notification', 'SessionEnd']
-//const CODEX_HOOK_EVENTS = [
-//  'UserPromptSubmit', 'PreToolUse', 'PermissionRequest', 'PostToolUse', 'Stop', 'SessionEnd',
-//]
-  const installedPackageRoot = path.join(
-  tmpDir,
-  'node_modules',
-  PACKAGE_NAME
-)
-const cliPath = path.join(installedPackageRoot, 'bin', 'cli.js')
-const hookSrcPath = path.join(
-  installedPackageRoot,
-  'public', 'hooks', 'office-status-hook.js'
-)
-const codexHookSrcPath = path.join(
-  installedPackageRoot,
-  'public', 'hooks', 'office-status-codex-hook.js'
-)
-const codexHelperSrcPath = path.join(
-  installedPackageRoot,
-  'public', 'hooks', 'office-status-codex.js'
-)
+const HOOK_EVENTS = Object.keys(JSON.parse(readFileSync(
+  path.join(ROOT, 'public', 'hooks', 'hooks-config.json'), 'utf8',
+)).hooks)
+
+const GEMINI_EVENTS = [
+  'BeforeAgent', 'BeforeTool', 'AfterTool', 'AfterAgent', 'Notification', 'SessionEnd',
+]
+
+const CODEX_HOOK_EVENTS = [
+  'UserPromptSubmit', 'PreToolUse', 'PermissionRequest',
+  'PostToolUse', 'Stop', 'SessionEnd',
+]
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -198,10 +185,10 @@ try {
     fail('npm-install', `npm install <tarball> failed: ${e.message}`)
   }
 
-  const cliPath = path.join(tmpDir, 'node_modules', 'virtual-office-IA', 'bin', 'cli.js')
-  const hookSrcPath = path.join(tmpDir, 'node_modules', 'virtual-office-IA', 'public', 'hooks', 'office-status-hook.js')
-  const codexHookSrcPath = path.join(tmpDir, 'node_modules', 'virtual-office-IA', 'public', 'hooks', 'office-status-codex-hook.js')
-  const codexHelperSrcPath = path.join(tmpDir, 'node_modules', 'virtual-office-IA', 'public', 'hooks', 'office-status-codex.js')
+  const cliPath = path.join(tmpDir, 'node_modules', PACKAGE_NAME, 'bin', 'cli.js')
+  const hookSrcPath = path.join(tmpDir, 'node_modules', PACKAGE_NAME, 'public', 'hooks', 'office-status-hook.js')
+  const codexHookSrcPath = path.join(tmpDir, 'node_modules', PACKAGE_NAME, 'public', 'hooks', 'office-status-codex-hook.js')
+  const codexHelperSrcPath = path.join(tmpDir, 'node_modules', PACKAGE_NAME, 'public', 'hooks', 'office-status-codex.js')
   if (!existsSync(cliPath)) {
     fail('install-check', `bin/cli.js not found at: ${cliPath}`, 'Check package.json "files" whitelist includes bin/')
   }

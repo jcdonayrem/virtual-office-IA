@@ -25,7 +25,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-const HOOK_VERSION = '1.3.0'
+const HOOK_VERSION = '1.4.0'
 const HOOK_ID = 'virtual-office-ia/claude-hook'
 
 const fs = require('fs')
@@ -592,17 +592,23 @@ function atomicWriteJson(target, json, opts) {
   for (let i = 0; i <= retries; i++) {
     const tmp = target + '.tmp.' + process.pid + '.' + (Math.random().toString(36).slice(2) + '000000').slice(0, 6)
     try {
-      fs.writeFileSync(tmp, json)
+      fs.writeFileSync(tmp, json, { mode: 0o666 })
       fs.renameSync(tmp, target)
+      try { fs.chmodSync(target, 0o666 & ~process.umask()) } catch {}
       return true
     } catch {
       try { fs.unlinkSync(tmp) } catch {}
       if (i < retries) _syncSleep(waitMs)
     }
   }
-  // Retry budget exhausted — fall back to a direct (non-atomic) write. A reader racing this
-  // exact window could still observe a partial file; accepted in exchange for a bounded wait.
-  try { fs.writeFileSync(target, json); return true } catch { return false }
+    // Retry budget exhausted — fall back to a direct (non-atomic) write.
+  try {
+    fs.writeFileSync(target, json, { mode: 0o666 })
+    try { fs.chmodSync(target, 0o666 & ~process.umask()) } catch {}
+    return true
+  } catch {
+    return false
+  }
 }
 
 // AC-1 fix (2026-09-26 audit finding 1): the lock dir carries a small owner-token FILE

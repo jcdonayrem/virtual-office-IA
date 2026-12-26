@@ -25,7 +25,7 @@ const lines = (props) => {
   const html = renderToStaticMarkup(<FirstRunHint {...props} />)
   return [...html.matchAll(/<(?:p|code)[^>]*(?:data-hint-line|select-all)[^>]*>([^<]*)</g)].map((m) => m[1].replace(/&#x27;/g, "'"))
 }
-const DEFAULT = ['No agent signal yet', 'Run this in your project folder:', 'npx github:KbWen/agent-virtual-office setup']
+const DEFAULT = ['No agent signal yet', 'Run this in your project folder:', 'npx github:jcdonayrem/virtual-office-IA setup']
 
 beforeEach(() => setLocale('en'))
 

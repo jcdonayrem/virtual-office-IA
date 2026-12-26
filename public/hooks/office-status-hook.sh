@@ -226,7 +226,10 @@ fi
 # write into and rename each other's file. Created by redirect, so the umask still applies.
 TMPFILE="${STATUS_FILE}.tmp.$$.${RANDOM}"
 trap 'rm -f "$TMPFILE"' EXIT
-jq -n \
+STATUS_UMASK=$(umask)
+STATUS_MODE=$(printf '%o' "$((0666 & ~STATUS_UMASK))")
+
+if jq -n \
   --arg seq "$SEQ" \
   --arg source "claude-cli" \
   --argjson agents "$NEW_AGENTS" \
@@ -239,6 +242,10 @@ jq -n \
     activeCount: $count,
     workflow: (if $workflow == "" then null else $workflow end),
     source: $source
-  }' > "$TMPFILE" && mv -f "$TMPFILE" "$STATUS_FILE"
-
-exit 0
+  }' > "$TMPFILE" &&
+  chmod "$STATUS_MODE" "$TMPFILE" &&
+  mv -f "$TMPFILE" "$STATUS_FILE"; then
+  exit 0
+else
+  exit 1
+fi

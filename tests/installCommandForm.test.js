@@ -37,7 +37,7 @@ describe('install command form', () => {
   })
 
   it('the first-run hint names the GitHub install', () => {
-    const command = 'npx github:KbWen/agent-virtual-office setup'
+    const command = 'npx github:jcdonayrem/virtual-office-IA setup'
     // The command is not translated: one constant, shown and copied in every locale.
     expect(read('src/components/firstRunModel.js')).toContain(`SETUP_COMMAND = '${command}'`)
   })
@@ -78,7 +78,7 @@ describe('serve without a bundle', () => {
 describe('README update note', () => {
   it.each([['README.md', '**Updating'], ['README.zh-TW.md', '**更新']])('%s says to re-run setup and check the version', (file, heading) => {
     const note = read(file).split('\n\n').find(block => block.startsWith(heading)) ?? ''
-    expect(note).toContain('npx github:KbWen/agent-virtual-office setup')
+    expect(note).toContain('npx github:jcdonayrem/virtual-office-IA setup')
     expect(note).toContain('--version')
     expect(read(file)).not.toContain('1.6.14')
   })

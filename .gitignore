@@ -139,3 +139,8 @@ office-hook-capture.jsonl
 .env
 .env.*
 !.env.example
+
+# Supabase CLI local state
+supabase/.temp/
+# Local SQL backups
+*.bak

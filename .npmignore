@@ -1,0 +1,2 @@
+# Local SQL backups must never be published
+**/*.bak
