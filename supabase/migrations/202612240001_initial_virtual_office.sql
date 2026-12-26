@@ -360,3 +360,36 @@ USING (
     ELSE false
   END
 );
+
+-- AGENT RUNS: CONTROLAR FECHA DE INICIO DESDE LA BASE DE DATOS
+CREATE OR REPLACE FUNCTION public.protect_agent_run_started_at()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $$
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    NEW.started_at := clock_timestamp();
+    RETURN NEW;
+  END IF;
+
+  IF NEW.started_at IS DISTINCT FROM OLD.started_at THEN
+    RAISE EXCEPTION
+      'agent_runs.started_at cannot be modified.'
+      USING ERRCODE = '55000';
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.protect_agent_run_started_at()
+FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS agent_runs_protect_started_at
+ON public.agent_runs;
+
+CREATE TRIGGER agent_runs_protect_started_at
+BEFORE INSERT OR UPDATE ON public.agent_runs
+FOR EACH ROW
+EXECUTE FUNCTION public.protect_agent_run_started_at();
