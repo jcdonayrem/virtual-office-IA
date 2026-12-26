@@ -10,7 +10,14 @@ create table if not exists public.organizations (
   created_by uuid not null references auth.users(id) on delete restrict,
   is_active boolean not null default true,
   deactivated_at timestamptz,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+
+  CONSTRAINT organizations_lifecycle_check
+    CHECK (
+      (is_active = true AND deactivated_at IS NULL)
+      OR
+      (is_active = false AND deactivated_at IS NOT NULL)
+    )
 );
 
 create table if not exists public.organization_members (
