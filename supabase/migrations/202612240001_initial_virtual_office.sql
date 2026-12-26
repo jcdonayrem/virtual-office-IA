@@ -8,6 +8,8 @@ create table if not exists public.organizations (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   created_by uuid not null references auth.users(id) on delete restrict,
+  is_active boolean not null default true,
+  deactivated_at timestamptz,
   created_at timestamptz not null default now()
 );
 
