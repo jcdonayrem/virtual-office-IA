@@ -14,6 +14,7 @@
  * does not include one.
  */
 
+import { OFFICE_PUBLIC_CONFIG } from './src/server/env.mjs'
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -37,6 +38,7 @@ import { normalizePost, nextSeq, VALID_ROLES, VALID_STATUSES } from './src/utils
 // vite.config.mjs (the dev server) so OFFICE_ALLOWED_HOSTS means the same thing in both
 // transports — see src/utils/hostAllowlist.mjs for what is and isn't shared.
 import { hostnameFromHeader, parseAllowedHostsEnv } from './src/utils/hostAllowlist.mjs'
+import { createAIChatHandler } from './src/server/aiHttp.mjs'
 
 // Count working/blocked agents — used by the /api/event webhook handler.
 function countActive(agents) {
@@ -594,13 +596,33 @@ function serveStatic(req, res) {
     // (sprites, hooks, bridge) keeps its name across releases, so the browser must ask again.
     const hashed = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8}\.[a-z0-9]+$/.test(urlPath)
     res.setHeader('Cache-Control', hashed ? 'public, max-age=31536000, immutable' : 'no-cache')
-    if (mime.startsWith('text/html')) {
-      res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'")
-    }
+      if (mime.startsWith('text/html')) {
+        const connectSources = ["'self'"]
+
+        if (OFFICE_PUBLIC_CONFIG.mode === 'cloud' && OFFICE_PUBLIC_CONFIG.supabaseUrl) {
+          connectSources.push(new URL(OFFICE_PUBLIC_CONFIG.supabaseUrl).origin)
+        }
+
+        res.setHeader(
+          'Content-Security-Policy',
+          [
+            "default-src 'self'",
+            "img-src 'self' data:",
+            "style-src 'self' 'unsafe-inline'",
+            "font-src 'self'",
+            `connect-src ${connectSources.join(' ')}`,
+            "object-src 'none'",
+            "frame-ancestors 'none'",
+            "base-uri 'self'",
+          ].join('; ')
+        )
+      }
     res.statusCode = 200
     return req.method === 'HEAD' ? res.end() : res.end(content)
   } catch { res.statusCode = 500; return res.end('Internal Error') }
 }
+
+const handleAIChat = createAIChatHandler()
 
 // ─── HTTP server ──────────────────────────────────────────────────────────────
 const SERVER_START = Date.now()
@@ -633,6 +655,10 @@ const server = http.createServer((req, res) => {
   // req/res 'error' listeners above do not catch a synchronous throw in the listener body.
   const url = safeParseUrl(req.url)
   if (!url) { res.statusCode = 400; return res.end('Bad Request') }
+  if (
+  url.pathname === '/api/ai/chat' ||
+  url.pathname === '/api/ai/chat/continue'
+  ) return handleAIChat(req, res)
   if (url.pathname === '/api/status') return handleStatus(req, res)
   if (url.pathname === '/api/status/stream') {
     setCors(res, req.headers.origin, 'GET, OPTIONS')

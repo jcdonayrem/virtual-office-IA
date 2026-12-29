@@ -57,14 +57,17 @@ async function bootDevServer(env = {}, folder = '') {
   writeFileSync(join(tempRoot, 'index.html'), '<!doctype html><html><body></body></html>')
   const tempStatus = mkdtempTracked('avo-dev-parity-status-')
   const savedEnv = {}
-  const keys = ['OFFICE_PROJECT_ROOT', 'OFFICE_STATUS_DIR', 'OFFICE_DISABLE_FILE_WATCHER', 'OFFICE_API_ALLOWED_ORIGINS', 'OFFICE_API_TOKEN']
+  const keys = ['OFFICE_PROJECT_ROOT', 'OFFICE_STATUS_DIR', 'OFFICE_DISABLE_FILE_WATCHER', 'OFFICE_API_ALLOWED_ORIGINS', 'OFFICE_API_TOKEN', 'GROQ_API_KEY', 'GROQ_MODEL', 'VIRTUAL_OFFICE_MODE']
   for (const k of keys) savedEnv[k] = process.env[k]
 
   process.env.OFFICE_STATUS_DIR = tempStatus
+  process.env.VIRTUAL_OFFICE_MODE = 'local'
   delete process.env.OFFICE_PROJECT_ROOT
   delete process.env.OFFICE_DISABLE_FILE_WATCHER
   delete process.env.OFFICE_API_ALLOWED_ORIGINS
   delete process.env.OFFICE_API_TOKEN
+  delete process.env.GROQ_API_KEY
+  delete process.env.GROQ_MODEL
   for (const [k, v] of Object.entries(env)) {
     if (v === undefined) delete process.env[k]
     else process.env[k] = v
@@ -587,6 +590,31 @@ describe('AVO-234 nothing is swept unless the dev server starts', () => {
   }, 25_000)
 })
 
+// ─── AI chat route: dev-server transport ──────────────────────────────────────
+
+describe('POST /api/ai/chat on the Vite dev server', () => {
+  it('returns AI_NOT_CONFIGURED when Groq credentials are absent', async () => {
+    const { base } = await bootDevServer({ OFFICE_DISABLE_FILE_WATCHER: '1' })
+
+    const res = await fetch(`${base}/api/ai/chat`, {
+      method: 'POST',
+      headers: {
+        Origin: base,
+        'Sec-Fetch-Site': 'same-origin',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: 'Test message' }],
+      }),
+    })
+
+    expect(res.status).toBe(503)
+    const body = await res.json()
+    expect(body.ok).toBe(false)
+    expect(body.error.code).toBe('AI_NOT_CONFIGURED')
+  })
+})
+
 // ─── AC-14: both servers return the same health shape ─────────────────────────
 
 describe('AC-14 /api/health parity between the dev server and server.mjs', () => {
@@ -613,7 +641,15 @@ describe('AC-14 /api/health parity between the dev server and server.mjs', () =>
     const serve = spawn(process.execPath, ['server.mjs', `--port=${port}`, '--no-open'], {
       cwd: ROOT,
       stdio: 'ignore',
-      env: { ...process.env, HOME: home, USERPROFILE: home, OFFICE_API_TOKEN: '', OFFICE_PROJECT_ROOT: project, OFFICE_STATUS_DIR: status },
+      env: {
+  ...process.env,
+  HOME: home,
+  USERPROFILE: home,
+  OFFICE_API_TOKEN: '',
+  OFFICE_PROJECT_ROOT: project,
+  OFFICE_STATUS_DIR: status,
+  VIRTUAL_OFFICE_MODE: 'local',
+},
     })
     try {
       let prod = null

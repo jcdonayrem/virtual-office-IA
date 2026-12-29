@@ -70,6 +70,8 @@
     ".env.example"
   ],
   "dependencies": {
+    "@supabase/auth-js": "2.121.0",
+    "@supabase/supabase-js": "2.121.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.0.5",
     "react": "^19.2.8",

@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
+import AuthProvider from './components/AuthProvider'
 import { locale } from './i18n'
 import './index.css'
 import { initAppearance } from './systems/characterAppearance'
@@ -24,6 +25,8 @@ initAppearance()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <AuthProvider>
+      <App />
+    </AuthProvider>
   </React.StrictMode>
 )

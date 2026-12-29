@@ -2,6 +2,7 @@ import React, { useMemo, useEffect } from 'react'
 import PixelOffice from './components/PixelOffice'
 import ControlPanel from './components/ControlPanel'
 import ActivityFeed from './components/ActivityFeed'
+import AIChat from './components/AIChat'
 import ErrorBoundary from './components/ErrorBoundary'
 import { overlayFallback } from './components/OverlayNotice'
 import { detectPlatform, getPlatformConfig } from './systems/platformDetect'
@@ -73,6 +74,7 @@ export default function App() {
         })}>
           <ActivityFeed mode={mode} />
         </ErrorBoundary>
+        <AIChat />
       </div>
     </ErrorBoundary>
   )

@@ -101,8 +101,12 @@ beforeAll(async () => {
         USERPROFILE: tempDir,
         // Explicitly unset any token so auth gating is off.
         OFFICE_API_TOKEN: '',
+        // Never allow transport tests to call the external Groq API.
+        GROQ_API_KEY: '',
+        GROQ_MODEL: '',
+        VIRTUAL_OFFICE_MODE: 'local',
       },
-    }
+    },
   )
 
   // Capture stderr for diagnostics on failure.
@@ -158,6 +162,25 @@ describe('AC-1 real-process harness', () => {
     expect(res.status).toBe(200)
     const body = await res.json()
     expect(body.ok).toBe(true)
+  })
+
+  it('POST /api/ai/chat returns AI_NOT_CONFIGURED when Groq credentials are absent', async () => {
+    const res = await fetch(`${BASE_URL}/api/ai/chat`, {
+      method: 'POST',
+      headers: {
+        Origin: BASE_URL,
+        'Sec-Fetch-Site': 'same-origin',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: 'Test message' }],
+      }),
+    })
+
+    expect(res.status).toBe(503)
+    const body = await res.json()
+    expect(body.ok).toBe(false)
+    expect(body.error.code).toBe('AI_NOT_CONFIGURED')
   })
 
   it('isolation: temp dir gains .claude/office-status.json after first POST', async () => {
@@ -309,10 +332,18 @@ describe('AC-3 behavioral spine checks', () => {
     const isolatedBase = `http://127.0.0.1:${isolatedPort}`
     const isolatedProc = spawn(process.execPath, [join(ROOT, 'server.mjs'), `--port=${isolatedPort}`, '--no-open'], {
       cwd: ROOT,
-      env: { ...process.env, HOME: isolatedHome, USERPROFILE: isolatedHome, OFFICE_STATUS_DIR: isolatedStatusDir,
-        OFFICE_API_TOKEN: '', OFFICE_PROJECT_ROOT: ROOT },
+      env: {
+        ...process.env,
+        HOME: isolatedHome,
+        USERPROFILE: isolatedHome,
+        OFFICE_STATUS_DIR: isolatedStatusDir,
+        OFFICE_API_TOKEN: '',
+        OFFICE_PROJECT_ROOT: ROOT,
+        VIRTUAL_OFFICE_MODE: 'local',
+      },
       stdio: ['ignore', 'ignore', 'pipe'],
     })
+
     try {
       expect(await waitForServer(isolatedBase), 'isolated provenance server should start').toBe(true)
       const isolatedPost = body => fetch(`${isolatedBase}/api/status`, {

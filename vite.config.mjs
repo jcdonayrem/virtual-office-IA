@@ -1,3 +1,4 @@
+import { OFFICE_PUBLIC_CONFIG } from './src/server/env.mjs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -12,6 +13,7 @@ import { startStatusSweep } from './src/server/sweepStatusDir.mjs'
 import { startAntigravityWatcher, safeRoleForFile } from './src/server/antigravityWatcher.mjs'
 import { publicStatusJson } from './src/server/publicStatus.mjs'
 import { parseAllowedHostsEnv } from './src/utils/hostAllowlist.mjs'
+import { createAIChatHandler } from './src/server/aiHttp.mjs'
 
 // Middleware: Universal status API
 //   GET  /api/status → read current status (browser polls this)
@@ -237,6 +239,10 @@ function officeStatusPlugin() {
         closeUnreadRequest(req, res)
         handler(req, res)
       })
+
+      const handleAIChat = createAIChatHandler()
+      route('/api/ai/chat', handleAIChat)
+      route('/api/ai/chat/continue', handleAIChat)
 
       route('/api/status', (req, res) => {
         res.setHeader('Content-Type', 'application/json')
@@ -873,6 +879,9 @@ function fileWatcherFallbackPlugin() {
 }
 
 export default defineConfig({
+  define: {
+    __OFFICE_PUBLIC_CONFIG__: JSON.stringify(OFFICE_PUBLIC_CONFIG),
+  },
   plugins: [react(), tailwindcss(), officeStatusPlugin(), fileWatcherFallbackPlugin()],
   // Vitest only. Nested checkouts would run another branch's tests as ours. The first two repeat
   // Vitest's defaults, which `exclude` replaces; importing them would make vitest a runtime need.
@@ -896,8 +905,8 @@ export default defineConfig({
     // rather than an explicit empty array that happens to equal it.
     ...(ALLOWED_HOSTS_ENV.length > 0 ? { allowedHosts: ALLOWED_HOSTS_ENV } : {}),
   },
-  build: {
-    rollupOptions: {
+build: {
+  rollupOptions: {
       // One self-contained bundle: the office is embedded as a single <script>, so a
       // code-split chunk graph would just add fetches. `inlineDynamicImports` was the old
       // spelling of this and Rollup now warns that it is deprecated in favour of
